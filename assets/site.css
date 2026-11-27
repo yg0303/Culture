@@ -290,11 +290,12 @@ a.g-badge:hover{color:#fff;border-color:var(--blue)}
 
 /* ---------- lookbook ---------- */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
-.masonry{columns:3 280px;column-gap:14px}
-.masonry figure{break-inside:avoid;margin:0 0 14px;border-radius:12px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--panel)}
-.masonry img{width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .3s}
+.masonry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.masonry{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.masonry figure{margin:0;aspect-ratio:4/5;border-radius:12px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--panel)}
+.masonry img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .3s}
 .masonry figure:hover img{transform:scale(1.04)}
-.masonry video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+.masonry video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .masonry .is-video{cursor:pointer}
 .play-badge{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(10,11,16,.7);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);color:#fff;pointer-events:none}
 .play-badge svg{width:16px;height:16px;margin-left:2px}
